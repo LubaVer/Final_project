@@ -1,6 +1,7 @@
 package com.example.desk.pages;
 
 import com.codeborne.selenide.SelenideElement;
+import com.example.desk.config.Config;
 
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
@@ -18,13 +19,15 @@ public class AuthPage {
     private final SelenideElement repeatPasswordInput = $x("//input[@placeholder='Повторите пароль']");
 
     public AuthPage openLoginPage() {
-        open("/login");
+        open(Config.BASE_URL+"/login");
+        emailInput.shouldBe(visible);
         return this;
     }
 
     public AuthPage openRegistration() {
         openLoginPage();
         noAccountButton.shouldBe(visible).click();
+        repeatPasswordInput.shouldBe(visible);
         return this;
     }
 

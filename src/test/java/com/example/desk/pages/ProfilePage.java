@@ -1,6 +1,7 @@
 package com.example.desk.pages;
 
 import com.codeborne.selenide.SelenideElement;
+import com.example.desk.config.Config;
 
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$x;
@@ -11,7 +12,8 @@ public class ProfilePage {
     private final SelenideElement profileTitle = $x("//*[contains(text(),'Мой профиль')]");
 
     public ProfilePage openPage() {
-        open("/profile");
+        open(Config.BASE_URL + "/profile");
+        profileTitle.shouldBe(visible);
         return this;
     }
 

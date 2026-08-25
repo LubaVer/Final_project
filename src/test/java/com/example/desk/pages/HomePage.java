@@ -1,6 +1,7 @@
 package com.example.desk.pages;
 
 import com.codeborne.selenide.SelenideElement;
+import com.example.desk.config.Config;
 
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
@@ -17,7 +18,8 @@ public class HomePage {
     private final SelenideElement submitButton = $("button[type='submit']");
 
     public HomePage openPage() {
-        open("/");
+        open(Config.BASE_URL + "/");
+        searchInput.shouldBe(visible);
         return this;
     }
 
